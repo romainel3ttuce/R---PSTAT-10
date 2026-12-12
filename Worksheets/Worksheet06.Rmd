@@ -1,0 +1,186 @@
+---
+title: "PSTAT 10: Worksheet 6"
+subtitle: "Sarfehnia, Romina: rsarfehnia"
+author: "I did not collaborate with anyone today."
+date: "2026-10-19"
+output:
+  html_document:
+    theme: readable
+    toc: yes
+fontsize: 12pt
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, echo = F}
+bfcolor <- function(x, color) {
+  if (knitr::is_latex_output()) {
+    sprintf("\\textcolor{%s}{\\textbf{%s}}", color, x)
+  } else if (knitr::is_html_output()) {
+    sprintf("<span style='color: %s;'><b>%s</b></span>", color, x)
+  } else x
+}
+```
+
+Work in groups of at most 3 assigned by your TA. Take turns to explain each exercise to your group mates before proceeding to the next exercise as a group. 
+
+---
+
+# Exercises
+
+## Exercise 1: Feeling Loop-y
+
+![](https://i.kym-cdn.com/photos/images/original/001/393/656/da7.jpg)
+
+**(a)** `repeat` loops
+
+A [repeat loop](https://www.tutorialspoint.com/r/r_repeat_loop.htm) executes a statement or sequence of statements multiple times until a stop condition is met. \
+
+**`SYNTAX:`**
+
+```{r, eval = F}
+repeat {
+  statements
+  if(condition) {
+    break
+  }
+}
+```
+
+**Exercise:** Write a `repeat` loop that prints out the integers from 1 through 5, inclusive.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+i <- 1
+repeat {
+  print(i)
+  i <- i + 1
+  if (i > 5) {
+    break
+  }
+}
+```
+
+
+\
+
+**(b)** `while` loops
+
+A [while loop](https://www.tutorialspoint.com/r/r_while_loop.htm) repeats a statement or sequence of statements while a given condition is true. It should be noted that `R` tests the condition **before** executing the loop. \
+
+**`SYNTAX:`**
+
+```{r, eval = F}
+while (test expression)
+  {
+    statement
+  }
+```
+
+The `r bfcolor("break statement:", "blue")` is evaluated, and the body of the loop is entered if the result is `TRUE`. \
+
+
+**Exercise (i):** Write a `while` loop to print the numbers 10 - 15. (From here on out, assume that number ranges are inclusive, unless otherwise specified.)
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+i <- 10
+while (i <= 15) {
+  print(i)
+  i <- i + 1
+}
+```
+
+\
+
+**Exercise (ii):** Write a `while` loop to compute the square of numbers 1 - 8.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+count <- 1
+while (count <= 8) {
+  print(count ^ 2)
+  count <- count + 1
+}
+
+```
+
+
+\
+
+---
+
+## Exercise 2: `for` loop
+
+Write a `for` loop that iterates over the numbers 1 through 6 and prints the cube of each number using `print()`.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+nums <- c(1, 2, 3, 4, 5, 6)
+for (num in nums) {
+  print(num ^ 3)
+}
+
+```
+
+\
+
+---
+
+
+## Exercise 3: You-Cube
+
+Write a function that returns the cube of a number. Also test your function on two different inputs.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+cubed <- function(num) {
+  num2 <- num
+  while (num2 == num) {
+    print(num2 ^ 3)
+    num2 <- num + 1
+  }
+}
+
+cubed(5)
+cubed(3)
+```
+
+\
+
+---
+
+## Exercise 4: Dice-y Situation
+
+Write a function to simulate rolling two fair, six-sided dice, returning the sum scored. Also test your function on two different inputs. **Hint:** Remember the `runif()` function.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+# Write your code here
+roll2 <- function() {
+  sum(floor(runif(2, min = 1, max = 7)))
+}
+
+roll2()
+```
+
+\
+
+---
+
+# Last exercise : Learning Gains
+
+Please remember to fill out these learning gains before showing your TA your work to get Worksheet credit!
+
+-   How to write logic with repeat loops
+-   How to write logic with while and for loops
+-   How to write functions
+
