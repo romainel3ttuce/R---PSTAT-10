@@ -1,0 +1,265 @@
+---
+title: "PSTAT 10: Worksheet 3"
+subtitle: "Sarfehnia, Romina: rsarfehnia"
+author: "Did not collaborate with anyone."
+date: "2026-10-07"
+output:
+  html_document:
+    theme: readable
+    toc: yes
+fontsize: 12pt
+params:
+  solution: TRUE
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, echo = F}
+bfcolor <- function(x, color) {
+  if (knitr::is_latex_output()) {
+    sprintf("\\textcolor{%s}{\\textbf{%s}}", color, x)
+  } else if (knitr::is_html_output()) {
+    sprintf("<span style='color: %s;'><b>%s</b></span>", color, x)
+  } else x
+}
+```
+
+Work in groups of at most 3 assigned by your TA. Take turns to explain each exercise to your group mates before proceeding to the next exercise as a group. 
+
+
+# Exercise 1: Matrices
+
+**(a)** Generate a 6 x 5 numeric matrix with elements 1 through 30
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+MyMatrix <- matrix(1:30, nrow = 6, ncol = 5)
+MyMatrix
+```
+
+**(b)** Select the 4th column of the matrix
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+MyMatrix[, 4]
+```
+
+**(c)** Select rows 3,4,5 of columns 1,2,3 of the matrix
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+MyMatrix[3:5, 1:3]
+```
+
+**(d)** Add row names and column names to the matrix. 
+
+```{r}
+rownames(MyMatrix) <- c("Row1", "Row2", "Row3", "Row4", "Row5", "Row6")
+colnames(MyMatrix) <- c("Col1", "Col2", "Col3", "Col4", "Col5")
+MyMatrix
+```
+
+**(e)** Extract the elements in column five by its column name.
+
+```{r}
+MyMatrix[ ,"Col5"]
+```
+
+---
+
+# Exercise 2: More matrix 
+
+**(a)** Create vectors: a = (3,2,4,5,8); b = (7,5,4,6,6); d = (1,3,4,5,6)
+
+`r bfcolor("Solutions:", "blue")` 
+
+```{r}
+a <- c(3, 2, 4, 5, 8)
+b <- c(7, 5, 4, 6, 6)
+d <- c(1, 3, 4, 5, 6)
+```
+
+**(b)** Without using matrix function, write one line of code to generate a matrix which has rows given by vectors a, b, d in that order. 
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+MyMatrix <- rbind(a, b, d)
+MyMatrix
+```
+
+**(c)** What is the dimension of the matrix you created in (b) above?
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+#Write your code here
+```
+The dimension of the matrix I created in (b) above is 3 x 5.
+
+---
+
+# Exercise 3: Array
+
+```{r}
+aaa =  c(2,3,5,7)
+bbb = c(6,7,10,14,41)
+```
+
+**(a)** Using the above vectors, create an array of two 2 x 3 matrices.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+MyArray <- array(c(aaa, bbb), dim = c(2, 3, 1))
+MyArray
+```
+
+**(b)** Sum the rows 
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+RowSum <- rowSums(MyArray)
+RowSum
+```
+
+**(c)** Sum the columns
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+ColSum <- colSums(MyArray)
+ColSum
+```
+
+**(d)** Sum the cells
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+TotalSum <- sum(MyArray)
+TotalSum
+```
+
+---
+
+# Exercise 4: Factor
+
+**(a)** Create a factor with elements: female, male, male, female 
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+sexes <- c("female", "male", "male", "female")
+sexes <- factor(sexes)
+sexes
+```
+
+**(b)** What are the levels?
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+levels(sexes)
+```
+The levels are female and male.
+
+**(c)** How many levels are there?
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+levels(sexes)
+```
+There are two levels.
+
+**(d)** Determine if this is an ordered factor? Explain your reasoning after your code. 
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+is.ordered(sexes)
+```
+This is not an ordered factor. This is because the is.ordered function returns FALSE when the sexes is inputted. In order for it to be ordered, I believe sexes needs to be "female", "female", "male", "male", instead of "female", "male", "male", "female".
+
+# (Optional) Exercise : Review of Single Logical operator
+
+
+**(a)** Test whether 4 is less than 8
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+4 < 8
+```
+
+
+
+**(b)** Is 10 equal to 11?
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+10 == 11
+```
+
+
+
+**(c)** Is 6+7<10?
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+6 + 7 < 10
+```
+
+---
+
+# Exercise 5: Logicals 
+
+**(a)** In which package can we find datasets with information about US states?
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+?state
+```
+We can find the information about US states in the package: ?state
+
+**(b)** How many US states have an area less than 20 000 square miles? 
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+state.area
+```
+Nine US states have an area less than 20,000 square miles.
+
+
+**(c)** How many US states have an area greater than 150 000 square miles?
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+state.area
+```
+Three US states have an area greater than 150,000 square miles.
+
+
+
+---
+
+# Last exercise : Learning Gains
+
+Please remember to fill out these learning gains before showing your TA your work to get Worksheet credit!
+
+-   How to create, name rows and columns, and access values in matrices
+-   How to create arrays with previously made vectors and how to change its dimensions as well as performing various arithmetic such as adding the rows, columns, and total numbers together
+- How to create factors, levels, and use built-in packages to create data
+

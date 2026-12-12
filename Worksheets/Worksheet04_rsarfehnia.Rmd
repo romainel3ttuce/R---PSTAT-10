@@ -1,0 +1,275 @@
+---
+title: "PSTAT 10: Worksheet 4"
+subtitle: "Sarfehnia, Romina: rsarfehnia"
+author: "Did not colaborate with anyone."
+date: "2026-10-12"
+output:
+  html_document:
+    theme: readable
+    toc: yes
+fontsize: 12pt
+params:
+  solution: TRUE
+  release: FALSE
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, echo = F}
+bfcolor <- function(x, color) {
+  if (knitr::is_latex_output()) {
+    sprintf("\\textcolor{%s}{\\textbf{%s}}", color, x)
+  } else if (knitr::is_html_output()) {
+    sprintf("<span style='color: %s;'><b>%s</b></span>", color, x)
+  } else x
+}
+```
+
+Work in groups of at most 3 assigned by your TA. Take turns to explain each exercise to your group mates before proceeding to the next exercise as a group. 
+
+---
+
+# Exercise 0: YAML
+
+Update the YAML to reflect your own information (i.e. name, collaborators, etc.). If you did not collaborate with anyone, note that down in the YAML. 
+
+---
+
+# Exercise 1: List
+
+```{r}
+y_list <- list(a = 5, b = 1:3, c = "hello")
+```
+
+**(a)** Print the list
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+print(y_list)
+```
+
+
+
+**(b)** What type of object is stored as the second member in the list?
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+typeof(y_list[2])
+```
+The type of object that is stored as the second member in the list is a list!
+
+
+
+
+**(c)** Extract the second item of the list using index.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+y_list[2]
+```
+
+
+
+**(d)** Extract the second item in the list using name
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+y_list["b"]
+```
+
+
+
+**(e)** Add 5 to every element of the second item in the list using [[ and store the result as result_d. 
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+result_d <- y_list[[2]] + 5
+result_d
+```
+
+
+
+
+**(f)** **Optional** Update "hello" to "Hey there!"
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+y_list[[3]] <- "Hey there!"
+y_list
+```
+
+---
+
+# Exercise 2: Data frame basics
+
+
+Consider three vectors:
+```{r}
+v1 = c(3:7)
+v2 = c("orange", "purple", "blue", "white", "yellow")
+v3 = c(F, T, T, F, T)
+```
+
+
+**(a)** Construct a data frame `df1` from the three vectors `v1, v2, v3`
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+df1 <- data.frame(v1, v2, v3)
+df1
+```
+
+
+
+
+
+**(b)** Check that the object you created is a data frame.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+class(df1)
+```
+Note: You cannot use typeof() for data frames because typeof() uses the low-level of internal memory representation and because data frames are physically built on top of lists, typeof() looks into how the data is internally structured, therefore returning "list". 
+
+
+
+**(c)** How many rows does `df1` have
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+nrow(df1)
+```
+`df1` has 5 rows.
+
+
+**(d)** Add row names "r1", "r2" and so on
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+rownames(df1) <- c("r1", "r2", "r3", "r4", "r5")
+df1
+```
+
+
+
+
+
+
+**(e)** Extract the second column by index.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+df1[ , 2]
+```
+
+
+
+**(f)** Extract the second column by column name.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+df1[ , "v2"]
+```
+
+
+**(g)** Extract all data except the second column.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+df1[ , -2]
+```
+
+
+**(h)** **OPTIONAL** Sort the 2nd column. Describe the sort order. 
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+sort(df1[ , 2])
+```
+It appears that the sorting order goes with alphabetical order! From A to Z.
+
+# Exercise 3: Special values!
+
+**(a)** Write code that produces `-Inf`
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+-Inf
+```
+
+
+
+**(b)** Test if `NaN` is a numeric value. _Recall: `is.datatype()` functions
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+is.numeric(NaN)
+```
+
+
+**(c)** Give an example of an expression that results in `NaN` value and store your result as `test_nan`
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+test_nan <- 0/0
+test_nan
+```
+
+
+
+**(d)** **(OPTIONAL)**
+
+```{r}
+wood_chucker <- "How much wood would a wood chuck chuck if a wood chuck could chuck wood?"
+```
+
+Replace the first occurrence of chuck with `check`
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+sub("chuck", "check", wood_chucker)
+```
+
+
+
+
+**(e)** **(OPTIONAL)** Replace all occurrences of chuck with `check`
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+# Write your code here
+gsub("chuck", "check", wood_chucker)
+```
+
+
+
+---
+
+# Last exercise : Learning Gains
+
+Please remember to fill out these learning gains before showing your TA your work to get Worksheet credit!
+
+-   Accessing elements within lists and data frames using indexing and names
+-   Creating data frames and assigning names to the rows and columns of the data frames
+-   NaN, -Inf (infinity), sub(), and gsub() functions
