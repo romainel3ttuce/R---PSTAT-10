@@ -1,0 +1,443 @@
+---
+title: 'PSTAT 10: Homework 7'
+subtitle: 'Sarfehnia, Romina: rsarfehnia'
+date: "Due on Canvas as per Canvas deadline"
+output:
+  html_document:
+    toc: yes
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+#install.packages("knitr")
+library(knitr)
+
+```
+
+```{r, echo = F}
+bfcolor <- function(x, color) {
+  if (knitr::is_latex_output()) {
+    sprintf("\\textcolor{%s}{\\textbf{%s}}", color, x)
+  } else if (knitr::is_html_output()) {
+    sprintf("<span style='color: %s;'><b>%s</b></span>", color, x)
+  } else x
+}
+```
+---
+
+# Instructions for Submission
+
+- The submission portal on Canvas is back to having 2 questions:
+    - One for uploading your `.html` file 
+    - One for uploading your `.zip` file containing both the `.html` and `.Rmd` files (along with any relevant datasets/images) 
+- Remember to **rename** your `.Rmd` file as `Homework07_yournetid.Rmd`
+- Remember to always copy the necessary files to your `workingfiles` folder; never edit and/or knit the files directly in the `10-content` folder.
+
+\
+
+---
+
+# Exercises
+
+## Exercise 1: Glossary of Functions
+
+Fill in the following table with the functions you learned in Lecture 11 this week. Add as many lines as you feel are necessary (remember that Worksheet 0 covered how to add rows to tables in Markdown).
+
+`r bfcolor("Solutions:", "blue")`
+
+
+| *`R` Function* | *Description of Function* | *Example of the Function* |
+|------|-------|-------|
+| `Function Name` | Function Description | `Function Example` |
+| `ggplot` | Initializes a base plot | `ggplot(data, aes(x = X - VAR, y = Y - VAR, ...))` |
+
+\
+
+---
+
+## Exercise 2: Train Station
+
+You’re at the train station, and you know that a train departs between 8:00 AM and 9:00 AM. The exact departure time follows a uniform distribution. Letting $U$ represent the exact departure time, we can model this as $U \sim \text{Unif}(0,1)$. In other words, $U$, the departure time is uniformly distributed between 0 hours and 1 hour.
+
+\
+
+**(a)** Calculate the probability that the train departs before 8:30 AM, that is $\mathbb{P}(U < 1/2)$? 
+
+`r bfcolor("Solutions", "blue")`
+
+```{r}
+punif(0.5, min = 0, max = 1)
+```
+
+
+\
+
+**(b)** Say you arrive right on time at 8:00 AM. Calculate the probability that you’ll have to wait at the station for more than 15 minutes (i.e., the train departs
+after 8:15 AM).
+
+`r bfcolor("Solutions", "blue")`
+
+```{r}
+1 - punif(0.25, min = 0, max = 1)
+```
+
+
+\
+
+
+**(c)** If you want to catch the train with at least a 90% chance of success, what is the latest time you can arrive at the train station? 
+
+`r bfcolor("Solutions", "blue")`
+
+```{r}
+(1 - 0.90) * 60
+```
+
+You must arrive by 8:06 AM to have at least a 90% chance of catching the train.
+
+\
+
+---
+
+## Exercise 3: Sleep Study
+
+A recent study at \emph{Gaucho University} surveyed several undergraduate students on their sleep habits. The results are stored in the dataset `sleep.csv`, which contains the following variables:
+
+- `age`: the age of each individual
+- `standing`: the standing (`Freshman`, `Sophomore`, `Junior`, `Senior`, `SuperSenior`) of each individual
+- `sleep`: the amount of sleep (in hours) each individual had on average, per night
+- `gender`: the gender of each student (`female`, `male`, `nonbinary`)
+- `coffee`: the average number of cups of coffee each individual drinks, per day
+
+\
+
+**(a)** Read in the data.
+
+`r bfcolor("Solutions", "blue")`
+
+```{r}
+sleep <- read.csv("data/sleep.csv")
+head(sleep)
+```
+
+
+\
+
+**(b)** Are there any missing values? If so, which variable(s) contain missing values?
+
+`r bfcolor("Solutions", "blue")`
+
+```{r}
+colSums(is.na(sleep))
+```
+
+The variables that have missing values are the variables for which the output is TRUE. If all variables return FALSE, there are no missing values.
+
+\
+
+**(c)** Generate an appropriate plot to visualize the distribution of ages represented in this study. 
+
+`r bfcolor("Solutions", "blue")`
+
+```{r}
+colSums(is.na(sleep)) > 0
+```
+
+\
+
+**(d)** Generate an appropriate plot to visualize the distribution of average daily coffee consumption. (Hint: note that the variable `coffee` contains only integer values.)
+
+`r bfcolor("Solutions", "blue")`
+
+```{r}
+library(ggplot2)
+
+ggplot(sleep, aes(x = age)) +
+  geom_histogram(binwidth = 1, color = "black", fill = "skyblue") +
+  labs(title = "Distribution of Ages",
+       x = "Age",
+       y = "Frequency")
+```
+
+
+\
+
+**(e)** Generate an appropriate plot to visualize the distribution of genders present in this study.
+
+`r bfcolor("Solutions", "blue")`
+
+```{r}
+ggplot(sleep, aes(x = factor(coffee))) +
+  geom_bar(color = "black", fill = "lightgreen") +
+  labs(title = "Distribution of Daily Coffee Consumption",
+       x = "Cups of Coffee",
+       y = "Frequency")
+```
+
+
+\
+
+**(f)** Generate a plot to visualize the relationship between `sleep` and `standing`. Does any particular standing appear to get less sleep (on average) than other standings?
+
+`r bfcolor("Solutions", "blue")`
+
+```{r}
+ggplot(sleep, aes(x = gender)) +
+  geom_bar(color = "black", fill = "pink") +
+  labs(title = "Distribution of Genders",
+       x = "Gender",
+       y = "Frequency")
+
+ggplot(sleep, aes(x = standing, y = sleep)) +
+  geom_boxplot(fill = "lightblue") +
+  labs(title = "Sleep by College Standing",
+       x = "Standing",
+       y = "Average Hours of Sleep")
+
+aggregate(sleep ~ standing, data = sleep, FUN = mean, na.rm = TRUE)
+```
+
+The standing with the lowest average sleep appears to get less sleep than the other standings.
+
+
+\
+
+**(g)** Plot the relationship between `sleep` (on the y-axis) and `age` (on the x-axis).
+
+`r bfcolor("Solutions", "blue")`
+
+```{r}
+ggplot(sleep, aes(x = age, y = sleep)) +
+  geom_point() +
+  labs(title = "Relationship Between Age and Sleep",
+       x = "Age",
+       y = "Average Hours of Sleep")
+```
+
+
+
+\
+
+**(h)** Provide a numerical summary of the average amount of sleep of participants in the study. 
+
+`r bfcolor("Solutions", "blue")`
+
+```{r}
+summary(sleep$sleep)
+
+mean(sleep$sleep, na.rm = TRUE)
+
+sd(sleep$sleep, na.rm = TRUE)
+```
+
+
+\
+
+**(i)** Test the normality of the values in the `sleep` variable. 
+
+`r bfcolor("Solutions", "blue")`
+
+```{r}
+qqnorm(na.omit(sleep$sleep))
+qqline(na.omit(sleep$sleep), col = "red")
+shapiro.test(na.omit(sleep$sleep))
+```
+
+\
+
+---
+
+## Exercise 4: Dice to Meet You
+
+**(a)** Consider the experiment of rolling 2 fair six-sided dice, and recording the sum. Simulate conducting this experiment 10,000 times and plot the histogram of the sum. Does the sum appear to be normally distributed? Use a QQplot to verify.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+set.seed(123)
+
+dice2 <- matrix(sample(1:6, 20000, replace = TRUE),
+                ncol = 2)
+
+sum2 <- rowSums(dice2)
+
+hist(sum2,
+     main = "Sum of 2 Dice",
+     xlab = "Sum",
+     col = "lightblue")
+
+qqnorm(sum2)
+qqline(sum2, col = "red")
+```
+
+The sum of two dice does not appear to be normally distributed. The histogram has a triangular shape, and the QQ plot shows deviations from the straight reference line.
+\
+
+
+**(b)** Now, consider the experiment of rolling 4 fair six-sided dice, and recording the sum. Simulate conducting this experiment 10,000 times and plot the histogram of the sum. Does the sum appear to be normally distributed? Use a QQplot to verify.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+dice4 <- matrix(sample(1:6, 40000, replace = TRUE),
+                ncol = 4)
+
+sum4 <- rowSums(dice4)
+
+hist(sum4,
+     main = "Sum of 4 Dice",
+     xlab = "Sum",
+     col = "lightblue")
+
+qqnorm(sum4)
+qqline(sum4, col = "red")
+```
+
+The sum of four dice appears more bell-shaped than the sum of two dice. However, the QQ plot may still show some deviations from the reference line, suggesting that the distribution is not perfectly normal.
+
+\
+
+
+**(c)** Now, consider the experiment of rolling 6 fair six-sided dice, and recording the sum. Simulate conducting this experiment 10,000 times and plot the histogram of the sum. Does the sum appear to be normally distributed? Use a QQplot to verify.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+dice6 <- matrix(sample(1:6, 60000, replace = TRUE),
+                ncol = 6)
+
+sum6 <- rowSums(dice6)
+
+hist(sum6,
+     main = "Sum of 6 Dice",
+     xlab = "Sum",
+     col = "lightblue")
+
+qqnorm(sum6)
+qqline(sum6, col = "red")
+```
+
+The sum of six dice appears approximately normally distributed. The histogram is more bell-shaped, and the points in the QQ plot generally follow the reference line.
+
+\
+
+**(d)** Now, consider the experiment of rolling 10 fair six-sided dice, and recording the sum. Simulate conducting this experiment 10,000 times and plot the histogram of the sum. Does the sum appear to be normally distributed? Use a QQplot to verify.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+dice10 <- matrix(sample(1:6, 100000, replace = TRUE),
+                 ncol = 10)
+
+sum10 <- rowSums(dice10)
+
+hist(sum10,
+     main = "Sum of 10 Dice",
+     xlab = "Sum",
+     col = "lightblue")
+
+qqnorm(sum10)
+qqline(sum10, col = "red")
+
+```
+
+The sum of ten dice appears approximately normally distributed. The histogram is more symmetric and bell-shaped, and the QQ plot generally follows the straight reference line.
+
+\
+
+**(e)** Finally, collect the QQPlots you made in parts (a) through (d) above and display them in a 2 $\times$ 2 grid, using the `par(mfrow = c(2, 2))` command from Lecture 9. Comment on how the normality of the sum changes as a function of the number of dice that were rolled.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r}
+par(mfrow = c(2, 2))
+
+qqnorm(sum2, main = "2 Dice")
+qqline(sum2, col = "red")
+
+qqnorm(sum4, main = "4 Dice")
+qqline(sum4, col = "red")
+
+qqnorm(sum6, main = "6 Dice")
+qqline(sum6, col = "red")
+
+qqnorm(sum10, main = "10 Dice")
+qqline(sum10, col = "red")
+
+par(mfrow = c(1, 1))
+
+```
+
+As the number of dice increases, the distribution of the sum becomes more approximately normal. This is because of the Central Limit Theorem. With more dice being rolled, the distribution of their sum becomes increasingly bell-shaped and the QQ plot follows the reference line more closely.
+
+
+---
+
+
+## Exercise 5: Phone a Friend
+
+The amount of time a randomly selected person spends on the phone in a given day is normally distributed with mean 8hrs and a standard deviation 1.5hrs. \
+
+**(a)** What is the probability that a randomly selected person will spend between 8 and 10 hours on their phone in a given day?
+
+`r bfcolor("Solutions", "blue")`
+
+
+```{r}
+pnorm(10, mean = 8, sd = 1.5) -
+  pnorm(8, mean = 8, sd = 1.5)
+
+```
+
+
+\
+
+**(b)** What amount of time is at the 63^rd^ percentile of time spent on the phone in a given day?
+
+`r bfcolor("Solutions", "blue")`
+
+```{r}
+qnorm(0.63, mean = 8, sd = 1.5)
+
+```
+
+
+\
+
+**(c)** Now, a sample of 123 people is taken with replacement. What is the probability that exactly 36 of them spend between 8 and 10 hours on their phone in a given day? **Hint:** You'll need to use your answer from part (a).
+
+`r bfcolor("Solutions", "blue")`
+
+```{r}
+p <- pnorm(10, mean = 8, sd = 1.5) -
+     pnorm(8, mean = 8, sd = 1.5)
+
+dbinom(36, size = 123, prob = p)
+
+```
+
+
+\
+
+---
+
+
+# Learning Gains Week 06
+
+Write down your Learning Gains from section worksheets in Week 06
+
+**(a)** Learning gains from the Worksheet 10. 
+
+-   Using the punif() function in multiple ways
+-   How to calculate the mean and standard deviation of a uniform distribution using R
+-   How to use write.csv and read.csv
+
+**(b)** Learning gains from the Worksheet 11. 
+
+-   How to determine the percent of a normal distribution that's in a given interval and how to determine the value that is above or below a certain percent of the normal distribution
+-   The difference between the dnorm (finds the height of the curve, which is useful when calculating the density of a curve) and pnorm (calculates the total probability under a curve, which is helpful for finding the cdf) functions
+-   Reading data from a separate file (.csv), obtaining that from a separate folder, and plotting the data points to visualize and analyze the distribution
+
+---
