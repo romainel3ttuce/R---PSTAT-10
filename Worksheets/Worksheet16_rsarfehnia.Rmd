@@ -1,0 +1,75 @@
+---
+title: "Worksheet16_rsarfehnia"
+author: "Romina Sarfehnia"
+date: "2026-11-25"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+```{r candy_data}
+candy_data <- read.csv("/home/jovyan/rominasarfehnia_workingfolder/Worksheets/W16/candy-data.csv")
+```
+
+# Plot 1:
+
+```{r plot1}
+library(ggplot2)
+
+ggplot(candy_data, aes(x = fruity, y = competitorname)) +
+  geom_bar(stat = "identity", aes(fill = factor(fruity)), width = 0.5) + 
+  scale_fill_manual(name = "Fruitiness",
+                    labels = c("Not Fruity", "Fruity"),
+                    values = c("1" = "orange", "0" = "purple")) +
+  labs(subtitle = "Whether candymakers create fruity candies or not",
+       title = "Fruitiness Scale with Diverging Bars",
+       x = "Fruity",
+       y = "Competitor Names"
+  )
+```
+```{r plot2}
+library(ggplot2)
+
+ggplot(candy_data, aes(x = chocolate, y = competitorname)) +
+  geom_bar(stat = "identity", aes(fill = factor(chocolate)), width = 0.5) + 
+  scale_fill_manual(name = "Chocolateness",
+                    labels = c("Not Chocolaty", "Chocolaty"),
+                    values = c("1" = "brown", "0" = "purple")) +
+  labs(subtitle = "Whether candymakers create chocolate candies or not",
+       title = "Chocolatey Chipey Goodness Scale with Diverging Bars",
+       x = "Chocolateness",
+       y = "Competitor Names"
+  )
+```
+
+# Probability Problems:
+
+1. What is the probability that a 100 Grand is a chocolate bar? 
+
+ANSWER: 100%
+
+2. What is the probability that a 100 Grand contains fruit?
+
+ANSWER: 0%
