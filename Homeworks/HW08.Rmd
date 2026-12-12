@@ -1,0 +1,235 @@
+---
+title: "Homework 8: Continuing Case Study: Analyzing Bad Drivers Data"
+subtitle: ' Data Science Workflow, Data Wrangling and ggplot'
+date: "`2026-11-19`"
+output: 
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+    theme: readable
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, fig.width = 8, fig.height = 6)
+ft_colors <- c("#FF2700", "#008FD5", "#77787B", "#2FC1D3", "#76B4BD", 
+               "#BABABA", "#FFB81C", "#E03A3E")
+```
+
+```{r, echo = FALSE}
+bfcolor <- function(x, color) {
+  if (knitr::is_latex_output()) {
+    sprintf("(\textcolor{%s}{\textbf{%s}})", color, x)
+  } else if (knitr::is_html_output()) {
+    sprintf("<span style='color: %s;'><b>%s</b></span>", color, x)
+  } else x
+}
+```
+
+---
+
+# Welcome to Data Wrangling! 🚗📊
+
+We will learn about Data Wrangling and tidyverse's data science ecosystem through a real-world dataset about driving safety across US states from ["Dear Mona, Which State Has The Worst Drivers?"](https://web.archive.org/web/20260301023213/https://fivethirtyeight.com/features/which-state-has-the-worst-drivers/)
+
+## Objective
+
+- Practice data wrangling, plotting and interpreting data by 
+    - Completing the plots from lecture your turn
+    - Recreating at least two plots from the article
+
+---
+
+# Part 1: Setting Up Your R Environment 
+
+## Loading Required Packages
+
+```{r load-packages}
+library(tidyverse)  # Data science toolkit (includes ggplot2, dplyr, readr, etc.)
+library(kableExtra) # Pretty tables
+```
+
+## Import the data
+
+```{r import-data}
+# Import data directly from FiveThirtyEight's GitHub
+#drivers <- read_csv("https://raw.githubusercontent.com/fivethirtyeight/data/master/bad-drivers/bad-drivers.csv")
+
+drivers <- read_csv("./data/bad-drivers.csv")
+```
+
+---
+
+# Part 2: Data Wrangling to Clean Up Column Names
+
+Using the original dataset column names can be incredibly tedious due to their length. Modify the code block below to rename all the long column names into concise snake_case handles.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r clean-names}
+# Write your data wrangling pipeline here
+# Hint: Use the rename() function to create drivers_clean
+drivers_clean <- drivers 
+names(drivers_clean) <- c("state", "total_fatal", "speeding_fatal", "alcohol_fatal", "non_distracted_fatal", "first_crash_fatal", "insurance_price", "insurance_loss")
+```
+
+---
+
+# Part 3: Exercises
+
+Recall: `ggplot2` uses a "grammar of graphics" - you build plots layer by layer.
+
+**Basic ggplot2 syntax:**
+```r
+ggplot(data = <DATA>) + 
+  <GEOM_FUNCTION>(mapping = aes(<MAPPINGS>))
+```
+
+## Exercise 1: Plot 1 from Lecture YT
+
+Come up with a neat visualization that shows something interesting about insurance premiums.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r premium-viz}
+ggplot(data = drivers_clean) + geom_col(mapping = aes(x = alcohol_fatal, y = insurance_price))
+```
+
+It looks like the graph is a unimodal bell-shaped curve and appears to have a bit of outliers. I am also seeing that the 28% of people in fatality crashes related to a DUI have the most money going to insurance premiums.
+
+\
+
+### Your Turn (YT): Distribution of a variable/column (random variable)
+
+Create a histogram showing the distribution of insurance premiums. Fill in the blanks and remove `eval=FALSE` or modify the block options when you are ready to knit.
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r your-turn-1}
+drivers_clean %>%
+  ggplot(aes(x = insurance_price)) +
+  geom_histogram() +
+  labs(
+    title = "Distribution of average annual car insurance Premiums",
+    subtitle = "Analysis of insurance cost distributions across states",
+    x = "insurance_price",
+    y = "frequency"
+  ) +
+  theme_minimal()
+```
+
+---
+
+## Exercise 2: Plot 2 from Lecture YT
+
+How do insurance premiums vary across geographic regions or across some other structural pattern? Show an interesting plot and don't forget to conclude with your written brief take-away. *(Hint: You may want to construct a regional categorical variable based on geographic regions or specific ranges of fatal accident rates).*
+
+`r bfcolor("Solutions:", "blue")`
+
+```{r regional-viz}
+drivers_clean %>%
+  ggplot(aes(x = insurance_price, y = state)) + geom_col() +
+  labs(
+    title = "Distribution Relating Insurance Premiums Across Geographic Regions",
+    subtitle = "Analysis of insurance cost distrbution across states",
+    xlab = "insurance_price",
+    ylab = "state"
+  )
+```
+
+It appears that this graph is not unimodal, nor bimodal, but rather multimodal. Top insurance costs appear to be in the District of Columbia, Louisiana, and New Jersey. I am curious as to why these states specifically have the highest cost of insurance, since I was expecting California to at least be in the top 3 of priciest insurance premiums.
+
+---
+
+## Exercise 3: Recreate a couple of plots or insights from the article using ggplot
+
+Choose two distinct insights discussed in the article and recreate the corresponding plots. You do not need to reproduce the original visualizations exactly. You may create simpler plots that communicate the same insights.
+
+What I'm looking for:
+
+1. Appropriate mapping of variables to aesthetics.
+2. Appropriate use of geometric objects.
+3. Customization of plots using ggplot.
+4. Clear communication of the insight drawn from the visualization.
+
+The goal of this assignment is to practice using ggplot and apply the techniques we have covered in class. Focus on creating clear and effective visualizations rather than reproducing the complexity of the original figures.
+
+### Exercise 3.1.a 
+Describe what you are interested in plotting and why this is interesting to you. 
+
+`r bfcolor("Solutions:", "blue")`
+
+I am interested in plotting the state and total_fatal points. This is interesting to me because I would like to be able to visualize which states have the most fatal car crashes.
+
+### Exercise 3.1.b
+
+```{r plot3-1}
+drivers_clean %>% 
+  ggplot(aes(x = total_fatal, y = state)) + geom_col() +
+  labs(
+    title = "Distribution Relating the Total Number of Car Crash Fatalities and State",
+    subtitle = "Analysis of the % of fatal car crashes across the states",
+    xlab = "total_fatal",
+    ylab = "state"
+  )
+```
+
+### Exercise 3.1.c 
+Interpret what you found from wrangling your data and plotting it.
+
+`r bfcolor("Solutions:", "blue")`
+
+I am noticing that West Virginia, North Dakota, and South Carolina are tied for the states that have the most car crash fatalities.
+
+\
+
+### Exercise 3.2.a 
+Describe what you are interested in plotting and why this is interesting to you. 
+
+`r bfcolor("Solutions:", "blue")`
+
+I am interested in plotting the alcohol_fatal and state points because I am curious to know which states are home to the people who cause the most fatal car crashes when under the influence of alcohol.
+
+### Exercise 3.2.b
+
+```{r plot3-2}
+# Your code here
+drivers_clean %>% 
+  ggplot(aes(x = alcohol_fatal, y = state)) + geom_col() +
+  labs(
+    title = "Distribution Relating the Total Number of Alcohol Induced Car Crash Fatalities and State",
+    subtitle = "Analysis of the % of car crashes caused by drivers under the influence of alcohol across the states",
+    xlab = "alcohol_fatal",
+    ylab = "state"
+  )
+```
+
+### Exercise 3.2.c 
+Interpret what you found from wrangling your data and plotting it.
+
+`r bfcolor("Solutions:", "blue")`
+
+It appears that Montana has the most car crash fatalities that are caused by the driver being under the influence of alcohol. 
+
+---
+
+## Exercise 4: Putting It All Together
+
+### Describe your key findings from your four plots above
+
+Based on our analysis above:
+
+1. 28% of people in fatality crashes related to a DUI have the most money going to insurance premiums.
+2. Top insurance costs appear to be in the District of Columbia, Louisiana, and New Jersey.
+3. West Virginia, North Dakota, and South Carolina are tied for the states that have the most car crash fatalities.
+4. Montana has the most car crash fatalities that are caused by the driver being under the influence of alcohol. 
+
+---
+
+## Learning Gains Question
+
+Reflecting on this assignment, what is the single biggest data wrangling or visualization concept you feel you have mastered? Conversely, what is one area or technical mechanism involving the tidyverse syntax that still feels confusing or requires further practice? What will you do about this? 
+
+`r bfcolor("Solutions:", "blue")`
+
+The single biggest data wrangling concept I have mastered is how to even create a cohesive, interpretable graph with the R language and the syntax that comes with programming this. One area or technical mechanism involving the tidyverse syntax that still feels confusing or requires further practice is definitely knowing all the plots I can do and when some particular plots throw errors. Such as geom_col(), geom_line(), geom_point(). I will look at the previous Your Turns and use AI to have it explain why sometimes using particular functions for the plotting throws errors.
