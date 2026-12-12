@@ -19,4 +19,4 @@ Languages: R, HTML
 
 This repository consists of the labs and activities my professor assigned to our class as well as my personal notes using RStudio.
 
-Ending Grade: ?
+Ending Grade: A+ (99%)
